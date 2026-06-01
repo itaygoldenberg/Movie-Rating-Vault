@@ -1,0 +1,624 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap');
+
+:root {
+  --bg-base: #08070b;
+  --bg-deep: #050407;
+  --glass: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-top: rgba(255, 255, 255, 0.18);
+  --gold: rgb(212, 165, 75);
+  --gold-soft: rgba(212, 165, 75, 0.7);
+  --gold-dim: rgba(212, 165, 75, 0.25);
+  --text: rgba(238, 230, 215, 0.92);
+  --text-mute: rgba(200, 185, 155, 0.5);
+  --text-faint: rgba(200, 185, 155, 0.32);
+  --shadow-deep: 0 40px 100px rgba(0,0,0,0.8), 0 12px 32px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg-base);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 11rem 1.5rem 7rem;
+  gap: 3rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* === SITE TITLE — fixed, centered, NO OVERLAP === */
+body::before {
+  content: '✦  CINÉ  ✦';
+  position: fixed;
+  top: 3.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 2rem;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  text-shadow: 0 0 40px rgba(212, 165, 75, 0.4), 0 0 80px rgba(212, 165, 75, 0.2);
+  z-index: 50;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: titleGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0%   { text-shadow: 0 0 40px rgba(212, 165, 75, 0.4), 0 0 80px rgba(212, 165, 75, 0.2); }
+  100% { text-shadow: 0 0 60px rgba(212, 165, 75, 0.6), 0 0 120px rgba(212, 165, 75, 0.3); }
+}
+
+body::after {
+  content: 'curated cinema, eternal';
+  position: fixed;
+  top: 7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  color: var(--text-faint);
+  z-index: 50;
+  pointer-events: none;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+/* === BACKGROUND ATMOSPHERE === */
+/* Cinematic background using wrapper div approach - we'll inject via body background */
+body {
+  background:
+    /* Spotlight gradients */
+    radial-gradient(ellipse 60% 50% at 12% 18%, rgba(180, 90, 25, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 88% 75%, rgba(70, 30, 130, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 35% at 55% 95%, rgba(212, 165, 75, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(40, 20, 60, 0.3) 0%, transparent 70%),
+    /* Vignette */
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 40%, rgba(0,0,0,0.6) 100%),
+    var(--bg-base);
+  background-attachment: fixed;
+}
+
+body > * { position: relative; z-index: 1; }
+
+/* === FORM (premium glass panel) === */
+form {
+  width: 100%;
+  max-width: 500px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.01) 100%),
+    var(--glass);
+  backdrop-filter: blur(56px) saturate(180%) brightness(1.06);
+  -webkit-backdrop-filter: blur(56px) saturate(180%) brightness(1.06);
+  border: 1px solid var(--border);
+  border-top-color: var(--border-top);
+  border-radius: 24px;
+  padding: 2.5rem 2.25rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-deep), 0 0 0 0.5px rgba(255,255,255,0.04) inset;
+  animation: panelRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gold shine at top of form */
+form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 6%; right: 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,165,75,0.5) 50%, transparent);
+  pointer-events: none;
+}
+
+/* Inner glow */
+form::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: radial-gradient(ellipse 70% 35% at 50% 0%, rgba(212,145,30,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+@keyframes panelRise {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* === INPUT FIELDS === */
+select,
+input[type="text"],
+input[type="number"],
+input[type="url"] {
+  width: 100%;
+  padding: 0.95rem 1rem 0.95rem 2.85rem;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-appearance: none;
+  appearance: none;
+  background-repeat: no-repeat;
+  background-position: 1rem center;
+  background-size: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+input[type="text"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(212,165,75,0.55)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 8 2-4h12l2 4'/%3E%3Cpath d='M4 8h16v12H4z'/%3E%3Ccircle cx='9' cy='14' r='1.5' fill='rgba(212,165,75,0.55)'/%3E%3Ccircle cx='15' cy='14' r='1.5' fill='rgba(212,165,75,0.55)'/%3E%3C/svg%3E");
+}
+
+input[type="number"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='rgba(212,165,75,0.55)' stroke='rgba(212,165,75,0.55)' stroke-width='1' stroke-linejoin='round'%3E%3Cpolygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E");
+}
+
+input[type="url"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(212,165,75,0.55)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='14' rx='1.5'/%3E%3Cpath d='m4 8 8 5 8-5'/%3E%3C/svg%3E");
+}
+
+select {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(212,165,75,0.55)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h2M2 14h2M20 10h2M20 14h2'/%3E%3Cpath d='M2 6V4a1 1 0 0 1 1-1h1l2 3'/%3E%3Cpath d='M22 6V4a1 1 0 0 0-1-1h-1l-2 3'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(212,165,75,0.55)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 1rem center, right 1.15rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+select option {
+  background: #0e0c12;
+  color: var(--text);
+  padding: 0.5rem;
+}
+
+input::placeholder {
+  color: rgba(200, 180, 140, 0.22);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+input:hover, select:hover {
+  border-color: rgba(212, 165, 75, 0.22);
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateY(-1px);
+}
+
+input:focus, select:focus {
+  border-color: rgba(212, 165, 75, 0.5);
+  background-color: rgba(212, 145, 30, 0.045);
+  box-shadow:
+    0 0 0 3px rgba(212, 165, 75, 0.12),
+    0 0 30px rgba(212, 165, 75, 0.08),
+    0 8px 24px rgba(0,0,0,0.3);
+  transform: translateY(-2px);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+/* === PRIMARY BUTTON === */
+button {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, rgba(212, 145, 35, 0.22) 0%, rgba(140, 50, 170, 0.16) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 165, 75, 0.28);
+  border-top-color: rgba(240, 205, 110, 0.4);
+  border-radius: 12px;
+  color: rgba(245, 215, 145, 0.95);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,220,140,0.18), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,220,140,0.55) 50%, transparent);
+}
+
+form button:hover {
+  background: linear-gradient(135deg, rgba(232, 165, 45, 0.32) 0%, rgba(160, 60, 195, 0.22) 100%);
+  border-color: rgba(240, 190, 80, 0.5);
+  box-shadow:
+    0 0 36px rgba(212, 155, 35, 0.25),
+    0 12px 32px rgba(0,0,0,0.4);
+  transform: translateY(-2px);
+  letter-spacing: 0.26em;
+}
+
+form button:hover::before { transform: translateX(100%); }
+
+form button:active { transform: translateY(0) scale(0.98); }
+
+/* === TABLE === */
+table {
+  width: 100%;
+  max-width: 1000px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.005) 100%),
+    rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(48px) saturate(160%);
+  -webkit-backdrop-filter: blur(48px) saturate(160%);
+  border: 1px solid var(--border);
+  border-top-color: rgba(212, 165, 75, 0.16);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+  animation: panelRise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  position: relative;
+}
+
+table::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 4%; right: 4%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,165,75,0.3) 50%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+thead {
+  background: linear-gradient(180deg, rgba(212, 145, 35, 0.06) 0%, rgba(212, 145, 35, 0.02) 100%);
+  border-bottom: 1px solid rgba(212, 165, 75, 0.12);
+}
+
+th {
+  padding: 1.4rem 1.4rem;
+  text-align: left;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  white-space: nowrap;
+  position: relative;
+}
+
+th:first-child { padding-left: 2rem; }
+th:last-child  { padding-right: 2rem; text-align: center; }
+
+tbody tr {
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+tbody tr:hover {
+  background: rgba(212, 145, 35, 0.045);
+}
+
+tbody tr + tr td {
+  border-top: 1px solid rgba(255, 255, 255, 0.035);
+}
+
+td {
+  padding: 1.2rem 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgba(225, 212, 188, 0.85);
+  vertical-align: middle;
+  font-family: 'Inter', sans-serif;
+}
+
+td:first-child {
+  padding-left: 2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: rgba(240, 228, 200, 0.95);
+}
+
+td:nth-child(2) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+td:nth-child(3) {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+
+td:nth-child(5) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+}
+
+td:last-child { padding-right: 2rem; text-align: center; }
+
+/* === POSTER IMAGES === */
+td img {
+  width: 100px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 165, 75, 0.18);
+  box-shadow:
+    0 10px 32px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(0,0,0,0.3) inset;
+  display: block;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  filter: brightness(0.92) contrast(1.05);
+}
+
+td img:hover {
+  transform: scale(1.12) translateY(-6px) rotate(2deg);
+  box-shadow:
+    0 24px 48px rgba(0,0,0,0.7),
+    0 0 36px rgba(212, 155, 35, 0.2),
+    0 0 0 1px rgba(212, 165, 75, 0.3) inset;
+  filter: brightness(1.08) contrast(1.1);
+  z-index: 10;
+  position: relative;
+}
+
+/* === DELETE BUTTON === */
+td button {
+  width: auto;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  background: rgba(180, 50, 50, 0.08);
+  border: 1px solid rgba(200, 65, 65, 0.22);
+  border-top-color: rgba(220, 90, 90, 0.3);
+  border-radius: 8px;
+  color: rgba(220, 130, 110, 0.82);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+td button::before {
+  content: '✕  ';
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  background: none;
+  position: static;
+  inset: auto;
+  transform: none;
+}
+
+td button:hover {
+  background: rgba(200, 55, 55, 0.2);
+  border-color: rgba(220, 85, 85, 0.4);
+  color: rgba(245, 165, 145, 0.98);
+  box-shadow: 0 0 22px rgba(200, 55, 55, 0.18);
+  transform: scale(1.06);
+}
+
+td button:active { transform: scale(0.96); }
+
+/* === STATS PARAGRAPHS === */
+p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-soft);
+  text-align: center;
+  padding: 0.8rem 2rem;
+  background:
+    linear-gradient(180deg, rgba(212, 145, 35, 0.04) 0%, rgba(212, 145, 35, 0.015) 100%),
+    rgba(255,255,255,0.015);
+  border: 1px solid rgba(212, 165, 75, 0.14);
+  border-top-color: rgba(212, 165, 75, 0.22);
+  border-radius: 100px;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  min-width: 220px;
+  animation: panelRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+p:nth-of-type(2) { animation-delay: 0.6s; }
+
+p:hover {
+  border-color: rgba(212, 165, 75, 0.3);
+  background-color: rgba(212, 145, 35, 0.04);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 145, 35, 0.1);
+}
+
+/* === SELECTION === */
+::selection {
+  background: rgba(212, 165, 75, 0.3);
+  color: var(--text);
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 165, 75, 0.2);
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(212, 165, 75, 0.35); }
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  body { padding: 10rem 1rem 5rem; }
+  body::before { font-size: 1.5rem; letter-spacing: 0.4em; }
+  body::after { font-size: 0.7rem; top: 6rem; }
+  form { padding: 2rem 1.5rem 1.75rem; }
+  table { font-size: 0.85rem; }
+  th, td { padding: 0.85rem 0.75rem; }
+  th:first-child, td:first-child { padding-left: 1rem; }
+  th:last-child, td:last-child { padding-right: 1rem; }
+  td img { width: 70px; height: 105px; }
+  td:first-child { font-size: 1rem; }
+  td:nth-child(3) { font-size: 1.2rem; }
+}
+/* ==================================================
+   PROJECT TITLE
+   Movie Rating Vault
+================================================== */
+
+body {
+  padding-top: 12rem !important;
+}
+
+/* Main title */
+body::before {
+  content: 'Movie Rating Vault' !important;
+
+  position: fixed !important;
+  top: 3rem !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+
+  font-family: 'Cormorant Garamond', serif !important;
+  font-weight: 500 !important;
+  font-style: italic !important;
+
+  font-size: clamp(2.6rem, 6vw, 5.4rem) !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1 !important;
+
+  color: transparent !important;
+
+  background: linear-gradient(
+    135deg,
+    #fff2c7 0%,
+    #d4a54b 38%,
+    #9b5cff 72%,
+    #fff7df 100%
+  ) !important;
+
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+
+  text-align: center !important;
+  white-space: nowrap !important;
+
+  text-shadow:
+    0 0 35px rgba(212, 165, 75, 0.32),
+    0 0 75px rgba(155, 92, 255, 0.18) !important;
+
+  z-index: 50 !important;
+  pointer-events: none !important;
+}
+
+/* Subtitle */
+body::after {
+  content: 'Track your favorite movies, posters and personal ratings' !important;
+
+  position: fixed !important;
+  top: 8.7rem !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+
+  width: fit-content !important;
+  max-width: 90vw !important;
+
+  padding: 0.5rem 1.4rem !important;
+
+  border-radius: 999px !important;
+
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(212, 165, 75, 0.18) !important;
+
+  color: rgba(238, 230, 215, 0.68) !important;
+
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+
+  box-shadow:
+    0 0 24px rgba(212, 165, 75, 0.12),
+    0 8px 28px rgba(0, 0, 0, 0.35) !important;
+
+  z-index: 51 !important;
+  pointer-events: none !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  body {
+    padding-top: 10.8rem !important;
+  }
+
+  body::before {
+    top: 2.4rem !important;
+    width: 92vw !important;
+    font-size: 2.6rem !important;
+    white-space: normal !important;
+    line-height: 1.05 !important;
+  }
+
+  body::after {
+    top: 7.4rem !important;
+    width: 88vw !important;
+    font-size: 0.55rem !important;
+    letter-spacing: 0.08em !important;
+    white-space: normal !important;
+  }
+}
